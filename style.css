@@ -1,0 +1,286 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: #f1f5f9;
+    min-height: 100vh;
+    padding: 30px 16px;
+}
+
+.app {
+    max-width: 900px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.header h1 {
+    font-size: 32px;
+}
+
+.header h1 span {
+    color: #8b5cf6;
+}
+
+.header p, .date {
+    color: #94a3b8;
+    margin-top: 8px;
+}
+
+.date {
+    text-align: right;
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card, .progress-card, .task-panel {
+    background: #151d31;
+    border: 1px solid #26334d;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.stat-card p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin-top: 12px;
+    color: #a78bfa;
+}
+
+.progress-card {
+    margin-bottom: 20px;
+}
+
+.progress-heading, .task-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.progress-heading span {
+    color: #a78bfa;
+    font-weight: bold;
+}
+
+.progress-track {
+    background: #27334b;
+    height: 10px;
+    border-radius: 20px;
+    margin-top: 18px;
+    overflow: hidden;
+}
+
+#progressBar {
+    background: linear-gradient(90deg, #6366f1, #a855f7);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.task-panel {
+    margin-bottom: 20px;
+}
+
+.task-panel h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+input, select {
+    background: #0b1428;
+    color: white;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 12px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #8b5cf6;
+}
+
+#taskInput {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.form-options {
+    display: flex;
+    gap: 10px;
+}
+
+.form-options select,
+.form-options input {
+    flex: 1;
+    min-width: 0;
+}
+
+button {
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 17px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #6d28d9;
+}
+
+.task-heading {
+    margin-bottom: 18px;
+}
+
+.task-heading h2 {
+    margin-bottom: 0;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #0d172b;
+    border: 1px solid #26334d;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.task-info {
+    min-width: 0;
+}
+
+.task-name {
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.priority {
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.High {
+    background: #4c202d;
+    color: #fb7185;
+}
+
+.Medium {
+    background: #493b20;
+    color: #fbbf24;
+}
+
+.Low {
+    background: #174333;
+    color: #4ade80;
+}
+
+.task-actions {
+    display: flex;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.complete-btn {
+    background: #25634b;
+    padding: 9px 11px;
+}
+
+.delete-btn {
+    background: #9f2940;
+    padding: 9px 11px;
+}
+
+.completed-task .task-name {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+#emptyMessage {
+    color: #94a3b8;
+    text-align: center;
+    padding: 25px 5px;
+}
+
+footer {
+    color: #64748b;
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .date {
+        text-align: left;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 13px 10px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+    }
+
+    .form-options {
+        flex-direction: column;
+    }
+
+    .task-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
